@@ -1,0 +1,18 @@
+/* 让所有代码块都变成灰底卡片（覆盖 Quarto 的多种代码结构） */
+pre,
+div.sourceCode pre,
+div.sourceCode {
+  background: #f6f8fa !important;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+/* 行内代码（比如 `DATA MYFILE;` 这种）也浅灰一下 */
+p code, li code {
+  background: #f6f8fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.05em 0.35em;
+}

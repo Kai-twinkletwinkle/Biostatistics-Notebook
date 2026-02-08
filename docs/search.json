@@ -1,0 +1,352 @@
+[
+  {
+    "objectID": "Lecture02.html",
+    "href": "Lecture02.html",
+    "title": "3  Probability and Random Variables",
+    "section": "",
+    "text": "3.1 How to read the data and define data\nTHIS IS FOR “SIMULATED NEW ZELAND POPULATION DATA”\nlibrary(tidyverse)\nrbern = \\(n,p) rbinom(n,1,p)\n\nn = 5e6\npopulation = tibble(\n  id_number = 1:n,\n  age = runif(n, 0,76.5),\n  senior = (age &gt;= 65),\n  diabetes = rbern(n, ifelse(\n    senior, 1/3, 1/17)\n  )\n)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#simulated-new-zeland-population-data",
+    "href": "Lecture02.html#simulated-new-zeland-population-data",
+    "title": "3  Probability and Random Variables",
+    "section": "",
+    "text": "Population & Samples: -Prob is a population in a “population”, imagine group of people -Every probability is deifned w.r.t (with repect to) some population -Populations are measured A sample is a few people (units) from a population that you collect data in\n\n\n\nPROBABILITIES: - Prob is a proportion in a “population” P(bud) = #bud / #people (probability is just calculate the count) - Addition Rule: A B P(A U B): P(A) + P(B) - P(A n B) “U” means “or” ——-union “n” means “and” ——intersection. Or you can write as P(A,B) When both A snd B can’t occur at the same time, they are disjoint (mutually exclusive) —–&gt; P(A U B) = P(A) + P(B) -Multiplication Rules: A B P(AnB) = P(A,B) = P(A|B) * P(B) P(BnA) = P(B|A) * P(A) P(bnA) - joint prob P(B|A) - cond. prob P(A)—- marginal prob - Bayes Rule: P(A|B) = P(B|A)*P(A)/P(B)\n\n\nTOTAL PROBABILITY BY CONDITIONING P(+) = P(+|D)|P(D) + P(+|D’)|P(D’) P(A) = sum P(A|Bn) * P(Bn) P(Y) = sum P(Y|X=x) * P(X=x) estimated = pip quality astimate = sample quantity Probability extends out to other “population”\n\n\n\nConditional Probability - proportion relative to a subpopulation P(A|B) = P(A n B) / P(B) “|” means “given”, “among”, or “conditioning on”",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture01.html",
+    "href": "Lecture01.html",
+    "title": "2  tideverse REVIEW",
+    "section": "",
+    "text": "2.1 How to install packages\nThe easiest way to get dplyr is to install the whole tidyverse: install.packages(\"tidyverse\")\nAlternatively, install just dplyr: install.packages(\"dplyr\")",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>tideverse REVIEW</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture01.html#how-to-remind-you-the-way-to-use-different-function",
+    "href": "Lecture01.html#how-to-remind-you-the-way-to-use-different-function",
+    "title": "2  tideverse REVIEW",
+    "section": "2.3 How to remind you the way to use different function",
+    "text": "2.3 How to remind you the way to use different function\nexample (function) 或者 ?function  特别的，可以把具体在哪个包里面写清楚，以免有重名的现象\n比如可以这样：\nlibrary(dplyr)\nexample(\"filter\")\n*na.rm = TRUE 是在计算时忽略NA的",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>tideverse REVIEW</span>"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BIOSTATISTICS NOTEBOOK",
+    "section": "",
+    "text": "1 Hi!\nWelcome，Kai! 左侧选择 Lecture 页面开始复习～",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>index</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#homework-due-date",
+    "href": "index.html#homework-due-date",
+    "title": "BIOSTATISTICS NOTEBOOK",
+    "section": "1.1 Homework due date",
+    "text": "1.1 Homework due date\nHW #1 due Feb 13\nHW #2 due March 6\nHW #3 due April 24",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>index</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#exam-date",
+    "href": "index.html#exam-date",
+    "title": "BIOSTATISTICS NOTEBOOK",
+    "section": "1.2 Exam date",
+    "text": "1.2 Exam date\nMidterm due March 13\nFinal due May 11",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>index</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture01.html#how-to-read-file",
+    "href": "Lecture01.html#how-to-read-file",
+    "title": "2  tideverse REVIEW",
+    "section": "2.2 How to read file",
+    "text": "2.2 How to read file\n\nlibrary(readr)\ngtex = read_tsv('https://tinyurl.com/342rhdc2')\n\nRows: 389922 Columns: 6\n── Column specification ────────────────────────────────────────────────────────\nDelimiter: \"\\t\"\nchr (2): Gene, Ind\ndbl (4): Blood, Heart, Lung, Liver\n\nℹ Use `spec()` to retrieve the full column specification for this data.\nℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.\n\n\n\n在 readr 里的（读“文本表格”） readr::read_csv()（.csv）  readr::read_tsv()（.tsv） readr::read_delim()（其他分隔符） readr::read_fwf()（固定宽度文本）\n\n需要“新的包/函数”的\n\nExcel (.xls/.xlsx) → readxl::read_excel()（包：readxl） Stata/SPSS/SAS → haven::read_dta() / haven::read_sav() / haven::read_sas()（包：haven）\n\nR 自己的文件\n\n.rds → readRDS()（自带，不用装包） .RData → load()（自带，不用装包） 数据库 → DBI / dbplyr（需要装包）\n\n\n\n\n\n\n\nTip\n\n\n\n小技巧：如果有hearder = T, 那就是保留列名 e.g. read.table(file, header = FALSE) 也可以？read.csv来查询用法。",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>tideverse REVIEW</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#how-to-read-the-data-and-define-data",
+    "href": "Lecture02.html#how-to-read-the-data-and-define-data",
+    "title": "3  Probability and Random Variables",
+    "section": "",
+    "text": "Population & Samples: -Prob is a population in a “population”, imagine group of people  -Every probability is deifned w.r.t (with repect to) some population  -Populations are measured \n\n\n\n\nPROBABILITIES: - Prob is a proportion in a “population” P(bud) = #bud / #people (probability is just calculate the count) - Addition Rule: A B P(A U B): P(A) + P(B) - P(A n B) “U” means “or” ——-union “n” means “and” ——intersection. Or you can write as P(A,B) When both A snd B can’t occur at the same time, they are disjoint (mutually exclusive) —–&gt; P(A U B) = P(A) + P(B) -Multiplication Rules: A B P(AnB) = P(A,B) = P(A|B) * P(B) P(BnA) = P(B|A) * P(A) P(bnA) - joint prob P(B|A) - cond. prob P(A)—- marginal prob - Bayes Rule: P(A|B) = P(B|A)*P(A)/P(B)\n\n\nTOTAL PROBABILITY BY CONDITIONING P(+) = P(+|D)|P(D) + P(+|D’)|P(D’) P(A) = sum P(A|Bn) * P(Bn) P(Y) = sum P(Y|X=x) * P(X=x) estimated = pip quality astimate = sample quantity Probability extends out to other “population”\n\n\n\nConditional Probability - proportion relative to a subpopulation P(A|B) = P(A n B) / P(B) “|” means “given”, “among”, or “conditioning on”",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture01.html#tidyverse",
+    "href": "Lecture01.html#tidyverse",
+    "title": "2  tideverse REVIEW",
+    "section": "2.4 Tidyverse",
+    "text": "2.4 Tidyverse\n1） Filter\n\nlibrary(dplyr)\n\n\nAttaching package: 'dplyr'\n\n\nThe following objects are masked from 'package:stats':\n\n    filter, lag\n\n\nThe following objects are masked from 'package:base':\n\n    intersect, setdiff, setequal, union\n\nstarwars %&gt;% \n  filter(species == \"Droid\")\n\n# A tibble: 6 × 14\n  name   height  mass hair_color skin_color  eye_color birth_year sex   gender  \n  &lt;chr&gt;   &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt;          &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;   \n1 C-3PO     167    75 &lt;NA&gt;       gold        yellow           112 none  masculi…\n2 R2-D2      96    32 &lt;NA&gt;       white, blue red               33 none  masculi…\n3 R5-D4      97    32 &lt;NA&gt;       white, red  red               NA none  masculi…\n4 IG-88     200   140 none       metal       red               15 none  masculi…\n5 R4-P17     96    NA none       silver, red red, blue         NA none  feminine\n6 BB8        NA    NA none       none        black             NA none  masculi…\n# ℹ 5 more variables: homeworld &lt;chr&gt;, species &lt;chr&gt;, films &lt;list&gt;,\n#   vehicles &lt;list&gt;, starships &lt;list&gt;\n\n\n2） Select\n\nstarwars %&gt;% \n  select(name, ends_with(\"color\"))\n\n# A tibble: 87 × 4\n   name               hair_color    skin_color  eye_color\n   &lt;chr&gt;              &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;    \n 1 Luke Skywalker     blond         fair        blue     \n 2 C-3PO              &lt;NA&gt;          gold        yellow   \n 3 R2-D2              &lt;NA&gt;          white, blue red      \n 4 Darth Vader        none          white       yellow   \n 5 Leia Organa        brown         light       brown    \n 6 Owen Lars          brown, grey   light       blue     \n 7 Beru Whitesun Lars brown         light       blue     \n 8 R5-D4              &lt;NA&gt;          white, red  red      \n 9 Biggs Darklighter  black         light       brown    \n10 Obi-Wan Kenobi     auburn, white fair        blue-gray\n# ℹ 77 more rows\n\n\n3） Mutate\n\nstarwars %&gt;% \n  mutate(name, bmi = mass / ((height / 100)  ^ 2)) %&gt;%  # make new variables (bmi)\n  select(name:mass, bmi)  # only select name, height, mass and bmi which we just calculated\n\n# A tibble: 87 × 4\n   name               height  mass   bmi\n   &lt;chr&gt;               &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;\n 1 Luke Skywalker        172    77  26.0\n 2 C-3PO                 167    75  26.9\n 3 R2-D2                  96    32  34.7\n 4 Darth Vader           202   136  33.3\n 5 Leia Organa           150    49  21.8\n 6 Owen Lars             178   120  37.9\n 7 Beru Whitesun Lars    165    75  27.5\n 8 R5-D4                  97    32  34.0\n 9 Biggs Darklighter     183    84  25.1\n10 Obi-Wan Kenobi        182    77  23.2\n# ℹ 77 more rows\n\n\n4） Arrange\n\nstarwars %&gt;% \n  arrange(desc(mass))\n\n# A tibble: 87 × 14\n   name     height  mass hair_color skin_color eye_color birth_year sex   gender\n   &lt;chr&gt;     &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;      &lt;chr&gt;          &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; \n 1 Jabba D…    175  1358 &lt;NA&gt;       green-tan… orange         600   herm… mascu…\n 2 Grievous    216   159 none       brown, wh… green, y…       NA   male  mascu…\n 3 IG-88       200   140 none       metal      red             15   none  mascu…\n 4 Darth V…    202   136 none       white      yellow          41.9 male  mascu…\n 5 Tarfful     234   136 brown      brown      blue            NA   male  mascu…\n 6 Owen La…    178   120 brown, gr… light      blue            52   male  mascu…\n 7 Bossk       190   113 none       green      red             53   male  mascu…\n 8 Chewbac…    228   112 brown      unknown    blue           200   male  mascu…\n 9 Jek Ton…    180   110 brown      fair       blue            NA   &lt;NA&gt;  &lt;NA&gt;  \n10 Dexter …    198   102 none       brown      yellow          NA   male  mascu…\n# ℹ 77 more rows\n# ℹ 5 more variables: homeworld &lt;chr&gt;, species &lt;chr&gt;, films &lt;list&gt;,\n#   vehicles &lt;list&gt;, starships &lt;list&gt;\n\n\n5） group_by & summarise\n\nstarwars %&gt;%\n  group_by(species) %&gt;%\n  summarise(\n    n = n(),\n    mass = mean(mass, na.rm = TRUE)\n  ) %&gt;%\n  filter(\n    n &gt; 1,\n    mass &gt; 50\n  )\n\n# A tibble: 9 × 3\n  species      n  mass\n  &lt;chr&gt;    &lt;int&gt; &lt;dbl&gt;\n1 Droid        6  69.8\n2 Gungan       3  74  \n3 Human       35  81.3\n4 Kaminoan     2  88  \n5 Mirialan     2  53.1\n6 Twi'lek      2  55  \n7 Wookiee      2 124  \n8 Zabrak       2  80  \n9 &lt;NA&gt;         4  81",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>tideverse REVIEW</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#probability",
+    "href": "Lecture02.html#probability",
+    "title": "3  Probability and Random Variables",
+    "section": "3.2 Probability",
+    "text": "3.2 Probability\nProbability is a population in a “population”, imagine group of people\n\nPopulation & Samples:  -Every probability is deifned w.r.t (with repect to) some population  -Populations are measured \n\nA sample is a few people (units) from a population that you collect data in\n\nHOW TO CALCULATE PROBABILITY IN R strategy: nrow()/nrow(population)\n\n\n# P OF SENIOR PEOPLE\nP_senior &lt;- population %&gt;% \n  filter(senior) %&gt;% \n  nrow() / nrow(population)\n# P OF DIABETIC PEOPLE\nP_diabetes &lt;- population %&gt;% \n  filter(diabetes == 1) %&gt;% \n  nrow() / nrow(population)\n# P OF SENIRO OR DIABETIC\nP_diabetes_or_senior &lt;- population %&gt;% \n  filter((diabetes == 1)| senior) %&gt;% \n  nrow() / nrow(population)\n# P OF SNNIOR AND DIABETIC\nP_diabetes_and_senior &lt;- population %&gt;% \n  filter(senior & (diabetes == 1)) %&gt;% \n  nrow() / nrow(population)\n\nP_diabetes_or_senior\n\n[1] 0.2002318\n\nP_senior + P_diabetes - P_diabetes_and_senior\n\n[1] 0.2002318\n\n\nPROBABILITIES:\n\nProbability is a proportion in a “population”  P(bud) = #bud / #people (probability is just calculate the count) \n\n\nAddition Rule:  A B  P(A U B): P(A) + P(B) - P(A n B)  “U” means “or” ——-union  “n” means “and” ——intersection. Or you can write as P(A,B)  When both A snd B can’t occur at the same time, they are disjoint (mutually exclusive)  —–&gt; P(A U B) = P(A) + P(B) \n\n\nMultiplication Rules:  A B  P(AnB) = P(A,B) = P(A|B) * P(B)  P(BnA) = P(B|A) * P(A)  P(bnA) - joint prob  P(B|A) - cond. prob  P(A)—- marginal prob\n\n\nBayes Rule:  P(A|B) = P(B|A)*P(A)/P(B)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html",
+    "href": "Lecture03.html",
+    "title": "4  Distribution",
+    "section": "",
+    "text": "4.1 Recap\nProbability defined as proportion of “rows”.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#definition-of-distribution",
+    "href": "Lecture03.html#definition-of-distribution",
+    "title": "4  Distribution",
+    "section": "4.2 Definition of Distribution",
+    "text": "4.2 Definition of Distribution\nA “distribution” represents the values that a variable takes in a population.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#section",
+    "href": "Lecture03.html#section",
+    "title": "4  Distribution",
+    "section": "4.3 ",
+    "text": "4.3",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#probability-density-function-pdf",
+    "href": "Lecture03.html#probability-density-function-pdf",
+    "title": "4  Distribution",
+    "section": "4.3 Probability Density Function (PDF)",
+    "text": "4.3 Probability Density Function (PDF)\nA density function is a differnent “view” of the distribution of an population function.   A probability density function is like a “population histogram”. For discrete data, PDFs give population proportion of each value. \npopulation %&gt;%\n  count(age) %&gt;%\n  mutate(p=n/sum(n)) %&gt;%\n  ggplot(aes(age, p)) +\n  geom_point()\nFor continuous data,",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#probability-density-function-pdf-using-f_x1",
+    "href": "Lecture03.html#probability-density-function-pdf-using-f_x1",
+    "title": "4  Distribution",
+    "section": "4.3 Probability Density Function (PDF) using \\(f_X(1)\\)",
+    "text": "4.3 Probability Density Function (PDF) using \\(f_X(1)\\)\nA density function is a differnent “view” of the distribution of an population function.   A probability density function is like a “population histogram”. For discrete data, PDFs give population proportion of each value.  (assuming we have real population data)\npopulation %&gt;%\n  count(age) %&gt;%\n  mutate(p=n/sum(n)) %&gt;%\n  ggplot(aes(age, p)) +\n  geom_point()",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#probability-density-function-pdf-using-f_x",
+    "href": "Lecture03.html#probability-density-function-pdf-using-f_x",
+    "title": "4  Distribution",
+    "section": "4.3 Probability Density Function (PDF) using \\(f_X()\\)",
+    "text": "4.3 Probability Density Function (PDF) using \\(f_X()\\)\nA density function is a differnent “view” of the distribution of an population function.    A probability density function is like a “population histogram”. \n\n\n4.3.1 For discrete data\nPDFs give population proportion of each value. (assuming we have real population data)\npopulation %&gt;%\n  count(age) %&gt;%\n  mutate(p=n/sum(n)) %&gt;%\n  ggplot(aes(age, p)) +\n  geom_point()\n\n\n\n\n\n\nNote\n\n\n\nNotation:  \\(f_X\\): density function of X (could have used f)  \\(f_Y\\): density function of Y (could have used g)  \\(f_X(y)\\):density of X evalnate at a number y  \\(f_Y\\): more typical \\(f(X)\\): is an abuse of notation but understood \\(f_X(x)\\)\n\n\n\n\n4.3.2 For continuous data\nThe number of sample can be infinite, but the sum of probability should always be 1. (under curve/area/integer) \n   Practice What is the total area under the curve? \n\n\n\n\n\n\nTip\n\n\n\n\n\nAlways 1\n\n\n\nREMINDER: All of this is imaginary. We never have population data. We never know true distribution.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#named-distribution",
+    "href": "Lecture03.html#named-distribution",
+    "title": "4  Distribution",
+    "section": "4.4 Named Distribution",
+    "text": "4.4 Named Distribution\n\n4.4.1 Normal Distribution\n  STEP 1 Create a normal distribution\n\nlibrary(tidyverse)\ntibble(\n  x = seq(500,1700, length=100),\n  f = dnorm(x,mean=1200,sd=200)) %&gt;% \n  ggplot(aes(x,f)) +\n  geom_line()\n\n\n\n\n\n\n\n\n如果只是写 f = dnorm(x) 那就是默认mean=0 & sd=1,在做题的时候我们可以自定义。\nSTEP 2 Calculate P(-1 &lt; X &lt; 2)\n\npnorm(2) - pnorm(-1)\n\n[1] 0.8185946\n\n\nNormal notation and convention: In this class, the second value is standard deviation not variance.\n \n\n\n\n\n\n\nNote\n\n\n\nNothing really has a normal distribution (ideal). These distributions are just analytical tools.\n\n\n\n\n4.4.2 Uniform Distribution\n \n\n\n4.4.3 Bernoulli Distribution\n  「Binomial distribution is like a sum of a lot of bernoulli distribution.」\n\n\n\n\n\n\nNote\n\n\n\n\n\n\n\n\n\n\n\n\n\nNormal\nUniform\nBernoulli\n\n\n\n\nPDF\ndnorm(x, mean, sd)\ndunif(x, min, max)\ndbinom(x, 1, prob)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#sampling",
+    "href": "Lecture03.html#sampling",
+    "title": "4  Distribution",
+    "section": "4.5 Sampling",
+    "text": "4.5 Sampling\n1）如果按照之前的方法，我们只是从population数据集中简单的在抽选1000行\n# from a population dataset\nsample_df &lt;- population %&gt;%\n  slice_sample(n = 1000)\n2）从标准正态分布 N(0,1) 随机生成 1000 个数，把它们放进一个 tibble里，然后画直方图。\n\n# from a distribution\nsample = tibble(\n    X = rnorm(1000)\n)\nggplot(sample)+\n  geom_histogram(aes(X))\n\n`stat_bin()` using `bins = 30`. Pick better value `binwidth`.\n\n\n\n\n\n\n\n\n\n3）因为总集合中有无限个数，所以这里我们假定一个很大的数值1e6\n\nlibrary(magrittr) # 关键：确保 %$% 可用\napprox_population = tibble(\n  X = rnorm(1e6)\n)\n# true P(-1&lt;X&lt;2)\npnorm(2) - pnorm(-1)\n\n[1] 0.8185946\n\n# approximate P(-1&lt;X&lt;2)\napprox_population %$%\n  {sum((-1 &lt; X) & (X &lt; 2)) / length(X)}\n\n[1] 0.818983",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#joint-density",
+    "href": "Lecture03.html#joint-density",
+    "title": "4  Distribution",
+    "section": "4.6 Joint Density",
+    "text": "4.6 Joint Density",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#marginal-density",
+    "href": "Lecture03.html#marginal-density",
+    "title": "4  Distribution",
+    "section": "4.7 Marginal Density",
+    "text": "4.7 Marginal Density\n相当于是分别求解，比如当不考虑sex，只考虑age这一个变量的时候，不同的age的概率。\npopulation %&gt;%\n  count(age) %&gt;%\n  mutate(fx=n/sum(n)) \npopulation %&gt;%\n  count(sex) %&gt;%\n  mutate(fy=n/sum(n)) \n\n\n\n\n\n\nNote\n\n\n\n\\(f_X(x)=\\int_{-\\infty}^{\\infty} f_{X,Y}(x,y)\\,dy\\)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#conditional-density",
+    "href": "Lecture03.html#conditional-density",
+    "title": "4  Distribution",
+    "section": "4.8 Conditional Density",
+    "text": "4.8 Conditional Density\n\nConditional densities describe one variable within levels of others 求解在获得一个条件的情况下，另一个变量对应的概率\n\npopulation %&gt;%\n  filter(sex=='M')%&gt;%\n  count(age) %&gt;%\n  mutate(f=n/sum(n)) \n\npopulation %&gt;%\n  filter(age==1)%&gt;%\n  count(sex) %&gt;%\n  mutate(f=n/sum(n))",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#factorization-of-density",
+    "href": "Lecture03.html#factorization-of-density",
+    "title": "4  Distribution",
+    "section": "4.9 Factorization of Density",
+    "text": "4.9 Factorization of Density\n    - Factors can tell you how to build population data column by column",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#joint-density-p_xy",
+    "href": "Lecture03.html#joint-density-p_xy",
+    "title": "4  Distribution",
+    "section": "4.6 Joint Density \\(P_{X,Y}\\)",
+    "text": "4.6 Joint Density \\(P_{X,Y}\\)\n\nA “distribution” represents the values that variables take in a population. \nDistribution of multiple variables are called joint distributions.\n\nWe should change count(age) %&gt;% into count(age,sex) %&gt;%,like the distribution of the combination.\npdf %&gt;%\n  filter(age &gt; 3, sex=='M') %$%\n  sum(fxy)\n&gt;&gt;&gt; 0.200008\n\npopulation %&gt;%\n  filter(age &gt; 3, sex=='M') %&gt;%\n  nrow()/nrow(population)\n&gt;&gt;&gt; 0.200008\n\nJoint PDFs indicate area of high and low probability\nProbability of event is area under curve of joint PDF\n\n\n\n\n\n\n\nNote\n\n\n\n\\(P(a&lt;X&lt;b)=\\int_a^b f_X(x)\\,dx\\)  \\(P((X,Y)\\in A)=\\int\\!\\!\\int_A f_{X,Y}(x,y)\\,dx\\,dy\\)  一维的时候是曲线下的面积，二维的时候是曲面下的体积",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#marginal-density-f_xx",
+    "href": "Lecture03.html#marginal-density-f_xx",
+    "title": "4  Distribution",
+    "section": "4.7 Marginal Density \\(f_X(x)\\)",
+    "text": "4.7 Marginal Density \\(f_X(x)\\)\nmarginal = sum/integrate out the other variable  相当于是分别求解，比如当不考虑sex，只考虑age这一个变量的时候，不同的age的概率。\npopulation %&gt;%\n  count(age) %&gt;%\n  mutate(fx=n/sum(n)) \n  \npopulation %&gt;%\n  count(sex) %&gt;%\n  mutate(fy=n/sum(n)) \n其实marginal density也是从joint density来的，就是把需要的/相关的加在一起。 - They are the sums in the marigins of the joint density table\n\n\n\n\n\n\nNote\n\n\n\n\\(\\sum_x \\#(X=x,\\,Y=y)=\\#(Y=y)\\)  \\(\\sum_x f_{X,Y}(x,y)=f_Y(y)\\)\n\n\n\n4.7.1 Practice:\n \n\nFor continuous varibales, marginal PDFs mcome from “squishing” joint PDFs along an axis.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#conditional-density-f_yyint_-inftyinfty-f_xyxydx",
+    "href": "Lecture03.html#conditional-density-f_yyint_-inftyinfty-f_xyxydx",
+    "title": "4  Distribution",
+    "section": "4.8 Conditional Density \\(f_Y(y)=\\int_{-\\infty}^{\\infty} f_{X,Y}(x,y)\\,dx\\)",
+    "text": "4.8 Conditional Density \\(f_Y(y)=\\int_{-\\infty}^{\\infty} f_{X,Y}(x,y)\\,dx\\)\n\nConditional densities describe one variable within levels of others 求解在获得一个条件的情况下，另一个变量对应的概率\n\npopulation %&gt;%\n  filter(sex=='M')%&gt;%\n  count(age) %&gt;%\n  mutate(f=n/sum(n)) \n\npopulation %&gt;%\n  filter(age==1)%&gt;%\n  count(sex) %&gt;%\n  mutate(f=n/sum(n))",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#conditional-density-f_x-mid-y-mx",
+    "href": "Lecture03.html#conditional-density-f_x-mid-y-mx",
+    "title": "4  Distribution",
+    "section": "4.8 Conditional Density \\(f_{X \\mid Y = M}(x)\\)",
+    "text": "4.8 Conditional Density \\(f_{X \\mid Y = M}(x)\\)\n方法一：先满足条件，再数满足变量个数，最后计算比例 - Conditional densities describe one variable within levels of others 求解在获得一个条件的情况下，另一个变量对应的概率\npopulation %&gt;%\n  filter(sex=='M')%&gt;%\n  count(age) %&gt;%\n  mutate(f=n/sum(n)) \n\npopulation %&gt;%\n  filter(age==1)%&gt;%\n  count(sex) %&gt;%\n  mutate(f=n/sum(n)) \n方法二：先计算所有情况的对应概率，再筛选出满足条件的，最后计算每个的比例 - Conditional densities come from joint densities\njoint = population %&gt;%\n  count(age, sex) %&gt;%\n  mutate(fxy=n/sum(n)) \n  \njoint %&gt;%\n  filter(sex=='M') %&gt;%\n  mutate(fx.y = fxy/sum(fxy)) \n操作流程可以是 filter → mutate → get the sum → divide\n\n\n\n\n\n\nNote\n\n\n\n\\(\\frac{f_{X,Y}(x,y)}{f_Y(y)} = f_{X\\mid Y}(x\\mid y)\\)\n\n\n\nConditional densities are scaled slices of joint density (Rescale)\n\n\n4.8.1 Notation\n右边的公式对应的是一个图表的情况，左边的公式对应的是两个图表的情况。 可以观察到右边的一个表格中，红色部分概率相加和为1，黑色部分相加和为1。    One Table\npopulation %&gt;%\n  group_by(sex)%&gt;%\n  count(age) %&gt;%\n  mutate(f=n/sum(n)) \nTwo Table\npopulation %&gt;%\n  filter(sex==?)%&gt;%\n  count(age) %&gt;%\n  mutate(f=n/sum(n)) \n\n\n4.8.2 Practice\n针对第三题，白色部分是mariginal的做法，蓝色部分是conditional的做法。",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#structural-equations",
+    "href": "Lecture03.html#structural-equations",
+    "title": "4  Distribution",
+    "section": "4.10 Structural Equations",
+    "text": "4.10 Structural Equations\n通过观察公式辨别是由哪些distribution构成的，再用R进行编写。\n  ### Practice\n\nlibrary(tibble)\nn = 10                       # if we only want two X at here\ntibble(\n  X = rnorm(n),              # X ~ N(0,1)\n  Y = runif(-abs(X),abs(X))  # Y|X ~ Unif(-|X|,|X|)\n)\n\n# A tibble: 10 × 2\n         X       Y\n     &lt;dbl&gt;   &lt;dbl&gt;\n 1  0.0145   0.352\n 2 -0.0662   0.987\n 3 -1.11   NaN    \n 4  0.633    0.841\n 5 -0.626    0.722\n 6 -1.45   NaN    \n 7  1.72   NaN    \n 8 -0.125    0.721\n 9  1.00   NaN    \n10 -1.76   NaN",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#playing-with-density-in-r",
+    "href": "Lecture03.html#playing-with-density-in-r",
+    "title": "4  Distribution",
+    "section": "4.11 Playing with Density in R",
+    "text": "4.11 Playing with Density in R\n\nlibrary(ggplot2)\nn = 100000\nsample = tibble(\n  X = rnorm(n),\n  Y = runif(n, -abs(X), abs(X))\n)\nggplot(sample) + geom_point(aes(X,Y), alpha=0.05)\n\n\n\n\n\n\n\n\ntibble是就是 tidyverse 里更好用的 data frame（数据表）。\n可以对比一下histogram\n\nhist(sample$X)\n\n\n\n\n\n\n\n\n这样我们是得不到结果的，因为没有X=2的对应值，因为这个是连续分布，不存在每一个点对应的概率值。\nsample %&gt;% filter(X==2)\n因为得不到特定位置的概率值，因此我们需要找到一个区间\n\nlibrary(dplyr)\nlibrary(magrittr)\nsample %&gt;% filter(1.9&lt;X, X&lt;2.2) %$% hist(Y)  # %¥% 是一个准们接着画图指令的管道符号\n\n\n\n\n\n\n\n\n\nhist(sample$Y)\n\n\n\n\n\n\n\n\nf(x,y) = f(x) f(y|x) = f(y) f(x|y)\n\nhist(sample$Y, breaks = 30)\n\n\n\n\n\n\n\n\n\nsample %&gt;% filter(-1.1&lt;Y, Y&lt; -0.9) %$% hist(X, breaks = 20)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture03.html#summary",
+    "href": "Lecture03.html#summary",
+    "title": "4  Distribution",
+    "section": "4.12 Summary",
+    "text": "4.12 Summary",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#conditional-probability",
+    "href": "Lecture02.html#conditional-probability",
+    "title": "3  Probability and Random Variables",
+    "section": "3.3 Conditional Probability",
+    "text": "3.3 Conditional Probability\nTOTAL PROBABILITY BY CONDITIONING\n\nP(+) = P(+|D)|P(D) + P(+|D’)|P(D’)  P(A) = sum P(A|Bn) * P(Bn)  P(Y) = sum P(Y|X=x) * P(X=x) \n\n\nProbability extends out to other “population”\n\n\n# S represnet senior, D represent diabetes\n## Method 1\n# P(senior | diabetis)\ndiabetics &lt;- population %&gt;% \n  filter(diabetes==1)\n\ndiabetics %&gt;% \n  filter(senior) %&gt;% \n  nrow() / nrow(diabetics)\n\n[1] 0.5007545\n\n## Method 2\n# Or we can calculate in this way using \"summarize\"\npopulation %&gt;% \n  filter(diabetes==1) %&gt;% \n  summarize(sum(senior)/n())\n\n# A tibble: 1 × 1\n  `sum(senior)/n()`\n              &lt;dbl&gt;\n1             0.501\n\n## Method 3\npopulation %&gt;% \n  summarize(sum(senior & diabetes ==1) / sum(diabetes==1))\n\n# A tibble: 1 × 1\n  `sum(senior & diabetes == 1)/sum(diabetes == 1)`\n                                             &lt;dbl&gt;\n1                                            0.501\n\n\n\nProportion relative to a subpopulation  P(A|B) = P(A n B) / P(B)  “|” means “given”, “among”, or “conditioning on”",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#sampling-example",
+    "href": "Lecture02.html#sampling-example",
+    "title": "3  Probability and Random Variables",
+    "section": "3.4 Sampling Example",
+    "text": "3.4 Sampling Example\n\nn = 1000\nsample_1 = population %&gt;% \n  slice_sample(n=n) %&gt;% \n  nrow()\n\nsample_2 = population %&gt;% \n  slice_sample(n=n) %&gt;% \n  nrow()\n\nn = 1000\ncount_1 = population %&gt;% \n  slice_sample(n=n) %&gt;%\n  summarize(diabetics = sum(diabetes))\n\ncount_2 = population %&gt;% \n  slice_sample(n=n) %&gt;%\n  summarize(diabetics = sum(diabetes))\n\ncount_1\n\n# A tibble: 1 × 1\n  diabetics\n      &lt;int&gt;\n1       111\n\ncount_2\n\n# A tibble: 1 × 1\n  diabetics\n      &lt;int&gt;\n1        94\n\nn = 1000\n\n1:1e4 %&gt;% \n  map_df(\\(i){   #每个i都需要执行一遍大括号里面的代码）\n    sample = population %&gt;% \n      slice_sample(n=n) %&gt;%\n      summarize(diabetics = sum(diabetes))\n    }) -&gt;  #这是 右向赋值，等价于 &lt;-\n  sample_counts\n\n\n3.4.1 Practice\n\nn=100\n\n1:1e4 %&gt;% \n  map_df(\\(i){\n    sample = population %&gt;% \n      slice_sample(n=n) %&gt;% \n      summarise(diabetics = sum(diabetes))\n  }) -&gt;\n  sample_counts_new",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#calculate-probability",
+    "href": "Lecture02.html#calculate-probability",
+    "title": "3  Probability and Random Variables",
+    "section": "3.5 Calculate Probability",
+    "text": "3.5 Calculate Probability\n\nP_10_diabetics = sample_counts_new %&gt;% \n  filter(diabetics == 10) %&gt;% \n  nrow()/nrow(sample_counts_new)\n\nP_larger_than_10 = sample_counts_new %&gt;% \n  filter(diabetics &gt; 10) %&gt;% \n  nrow()/nrow(sample_counts_new)\n\nP_13_diabetics = sample_counts_new %&gt;% \n  filter(diabetics == 13) %&gt;% \n  nrow()/nrow(sample_counts_new)\n\nP_20_diabetics = sample_counts_new %&gt;% \n  filter(diabetics == 20) %&gt;% \n  nrow()/nrow(sample_counts_new)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#making-histogram",
+    "href": "Lecture02.html#making-histogram",
+    "title": "3  Probability and Random Variables",
+    "section": "3.6 Making Histogram",
+    "text": "3.6 Making Histogram\n\nlibrary(magrittr)\n\n\nAttaching package: 'magrittr'\n\n\nThe following object is masked from 'package:purrr':\n\n    set_names\n\n\nThe following object is masked from 'package:tidyr':\n\n    extract\n\nsample_counts_new %$%  #这个操作是等价于这个hist(sample_counts_new$diabetics)\n  hist(diabetics)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  },
+  {
+    "objectID": "Lecture02.html#random-variable",
+    "href": "Lecture02.html#random-variable",
+    "title": "3  Probability and Random Variables",
+    "section": "3.7 Random Variable",
+    "text": "3.7 Random Variable\n\npopulation %&gt;% \n  filter (age &gt;65) %&gt;% \n  nrow()/nrow(population)\n\n[1] 0.1503394\n\ndiabetics = population %&gt;% \n  filter(diabetes == 1) \ndiabetics %&gt;% \n  filter (age &lt;30) %&gt;% \n  nrow()/nrow(diabetics)\n\n[1] 0.2299461\n\ndiabetics = population %&gt;% \n  filter (diabetes ==1)\ndiabetics %&gt;% \n  filter (age &gt; 20 & age &lt;40) %&gt;%   #不能写成 20&lt;age&lt;40，因为这个相当于先选出了大于20的，得到的是TRUE（1）或者FALSE（0），然后看谁是&lt;40的，那相当于都是小于40的\n  nrow() / nrow(diabetics)\n\n[1] 0.1538511",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability and Random Variables</span>"
+    ]
+  }
+]
